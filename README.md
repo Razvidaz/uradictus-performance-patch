@@ -6,7 +6,7 @@ boot. It works in single player and multiplayer. Other players don't need it.
 
 ## ⬇️ [Download the patch (uradictus-performance-patch-1.37.5.zip)](https://github.com/Razvidaz/uradictus-performance-patch/releases/latest/download/uradictus-performance-patch-1.37.5.zip)
 
-The link always gets the newest version. The zip holds `version.dll` and `README.txt`.
+The link always gets the newest version. The zip holds `version.dll`, `README.txt` and `THIRD_PARTY_NOTICES.txt`.
 
 ## Requirements
 
@@ -42,11 +42,18 @@ Drag the window by its title to move it. If exclusive fullscreen hides it, use w
 - Interface updates: the top bar, alerts and outliner refresh less often; Paradox online services run less often.
 - More pictures during long game days, the monthly ranking, the monthly country and unit steps, and after peace deals.
 - Textures and music: loaded before you need them and kept loaded, so windows open faster the first time and stay fast.
-- Faster file lookups at boot and while playing.
+- Faster file lookups at boot and while playing. From 1.5 the game also reaches the main menu about 8 seconds sooner:
+  it skips waits and repeated work while loading (same game data, checked against the game's own code).
+- Game memory runs on [mimalloc](https://github.com/microsoft/mimalloc) (new in 1.5): faster game days and month
+  starts.
+- Faster saving, autosaves included (new in 1.5). The save file is the same as the game's own.
 - Big armies and fleets: unit panels, multi-army selections, fleet movement estimates, trade mission node lists,
   route checks while you hover the map with a unit selected (up to ~130 ms per frame with a big army before), and
   closing windows.
 - A fix for a game bug where open province windows leak interface elements, which slows long sessions down.
+- On heavy game days (mostly the 1st and 2nd of a month) the game draws a little less often while it works, so those
+  days finish sooner (new in 1.5).
+- A fix for a game crash when the mouse passes over some interface buttons (new in 1.5).
 - Single player: the game keeps drawing while the AI thinks each day, instead of freezing until the slowest country is
   done (new in 1.4).
 - Faster game calculations: army drill in expenses, reinforcement and morale, fleet speed, modifier merging, AI war goals,
